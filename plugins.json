@@ -6,7 +6,7 @@
       "author": "you",
       "version": "1.1.3",
       "state": "release",
-      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/broadcast_toolkit.plugin",
+      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/6ffbd5ead31b1fcefc820738ae8794af9edec255/plugins/broadcast_toolkit.plugin",
       "hash": "5b5b99cc4919a05d690935a2b2d2ced2136c850f12184ab95f20ba288aba66e3",
       "description": "Рассылка по выбранным чатам с нескольких аккаунтов сразу.",
       "size": 18933
@@ -17,7 +17,7 @@
       "author": "you",
       "version": "1.0.2",
       "state": "release",
-      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/repeat_toolkit.plugin",
+      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/6ffbd5ead31b1fcefc820738ae8794af9edec255/plugins/repeat_toolkit.plugin",
       "hash": "26bcf5ac0d751ca02ece1ad50d494cab44b1d111ccc8b302b5cf98b21faa6622",
       "description": "Повтор сообщений и команды управления уведомлениями и текстом.",
       "size": 15075
