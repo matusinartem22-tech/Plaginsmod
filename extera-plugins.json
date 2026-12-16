@@ -16,7 +16,7 @@
       "sha256": "5b5b99cc4919a05d690935a2b2d2ced2136c850f12184ab95f20ba288aba66e3",
       "size": 18933,
       "hash": "5b5b99cc4919a05d690935a2b2d2ced2136c850f12184ab95f20ba288aba66e3",
-      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/6ffbd5ead31b1fcefc820738ae8794af9edec255/plugins/broadcast_toolkit.plugin",
+      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/6e0ed3ce2f4c0ce724911d7bfec50002e7e59d9a/plugins/broadcast_toolkit.plugin",
       "state": "release"
     },
     {
@@ -30,7 +30,7 @@
       "sha256": "4eae7d298412ac05684513d3d324c57d2d48313e2231f3886cb5cffe03da04e3",
       "size": 15102,
       "hash": "4eae7d298412ac05684513d3d324c57d2d48313e2231f3886cb5cffe03da04e3",
-      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/6ffbd5ead31b1fcefc820738ae8794af9edec255/plugins/repeat_toolkit.plugin",
+      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/6e0ed3ce2f4c0ce724911d7bfec50002e7e59d9a/plugins/repeat_toolkit.plugin",
       "state": "release"
     }
   ],
