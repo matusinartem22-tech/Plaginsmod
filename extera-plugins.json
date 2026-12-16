@@ -8,24 +8,24 @@
     {
       "id": "broadcast_toolkit",
       "name": "Broadcast Toolkit",
-      "version": "1.0.0",
-      "file": "plugins/broadcast_toolkit.plugin",
-      "sha256": "cd7fc027763a645fcc85cf501810f3da3a49f2683cdb89f78263a7df67981223",
-      "size": 11635,
       "description": "Рассылка сообщений по выбранным чатам.",
       "author": "you",
-      "category": "utility"
+      "version": "1.0.0",
+      "category": "tools",
+      "file": "plugins/broadcast_toolkit.plugin",
+      "sha256": "bcdc581195b5836431eb7b1503b38c74e6639d54982ca29296bbc793bc49e6c8",
+      "size": 11633
     },
     {
       "id": "repeat_toolkit",
       "name": "Repeat Toolkit",
-      "version": "1.0.0",
-      "file": "plugins/repeat_toolkit.plugin",
-      "sha256": "e17571965373e3fe7ee5cf3f647e005f89984324aaa86d461a34517b6361af49",
-      "size": 10979,
       "description": "Повтор сообщений и команды управления уведомлениями и текстом.",
       "author": "you",
-      "category": "utility"
+      "version": "1.0.0",
+      "category": "tools",
+      "file": "plugins/repeat_toolkit.plugin",
+      "sha256": "578111a385aac3c7662f56929397fc6e7b555d00a0889817f7038eecd39d39d4",
+      "size": 10977
     }
   ]
 }
