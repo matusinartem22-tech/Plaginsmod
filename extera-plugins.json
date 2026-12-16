@@ -12,9 +12,9 @@
       "author": "you",
       "version": "1.0.0",
       "category": "tools",
-      "file": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/broadcast_toolkit.plugin",
-      "sha256": "bcdc581195b5836431eb7b1503b38c74e6639d54982ca29296bbc793bc49e6c8",
-      "size": 11633
+      "file": "plugins/broadcast_toolkit.plugin",
+      "sha256": "d7eb0c5ecfa0420f35404b3daa263d813cdd0c3902b6713a51491c7e6b2f8781",
+      "size": 11632
     },
     {
       "id": "repeat_toolkit",
@@ -23,9 +23,9 @@
       "author": "you",
       "version": "1.0.0",
       "category": "tools",
-      "file": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/repeat_toolkit.plugin",
-      "sha256": "578111a385aac3c7662f56929397fc6e7b555d00a0889817f7038eecd39d39d4",
-      "size": 10977
+      "file": "plugins/repeat_toolkit.plugin",
+      "sha256": "8525481193cc4b57c41c13223c5f662cdcf883fd5a88f717ca80206d579b9ac4",
+      "size": 10976
     }
   ]
 }
