@@ -1,0 +1,11 @@
+{
+  "repometa": {
+    "rm_name": "Artem's Plugins",
+    "rm_rid": "artem_plugins",
+    "rm_maintainer": "matusinartem22-tech",
+    "rm_url": "https://github.com/matusinartem22-tech/Plaginsmod"
+  },
+  "repomap": {
+    "plugins": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins.json"
+  }
+}

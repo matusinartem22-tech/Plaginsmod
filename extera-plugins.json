@@ -14,7 +14,10 @@
       "category": "tools",
       "file": "plugins/broadcast_toolkit.plugin",
       "sha256": "d7eb0c5ecfa0420f35404b3daa263d813cdd0c3902b6713a51491c7e6b2f8781",
-      "size": 11632
+      "size": 11632,
+      "hash": "d7eb0c5ecfa0420f35404b3daa263d813cdd0c3902b6713a51491c7e6b2f8781",
+      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/broadcast_toolkit.plugin",
+      "state": "release"
     },
     {
       "id": "repeat_toolkit",
@@ -25,7 +28,19 @@
       "category": "tools",
       "file": "plugins/repeat_toolkit.plugin",
       "sha256": "8525481193cc4b57c41c13223c5f662cdcf883fd5a88f717ca80206d579b9ac4",
-      "size": 10976
+      "size": 10976,
+      "hash": "8525481193cc4b57c41c13223c5f662cdcf883fd5a88f717ca80206d579b9ac4",
+      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/repeat_toolkit.plugin",
+      "state": "release"
     }
-  ]
+  ],
+  "repometa": {
+    "rm_name": "Artem's Plugins",
+    "rm_rid": "artem_plugins",
+    "rm_maintainer": "matusinartem22-tech",
+    "rm_url": "https://github.com/matusinartem22-tech/Plaginsmod"
+  },
+  "repomap": {
+    "plugins": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins.json"
+  }
 }

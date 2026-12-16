@@ -1,0 +1,26 @@
+{
+  "plugins": [
+    {
+      "id": "broadcast_toolkit",
+      "name": "Broadcast Toolkit",
+      "author": "you",
+      "version": "1.0.0",
+      "state": "release",
+      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/broadcast_toolkit.plugin",
+      "hash": "d7eb0c5ecfa0420f35404b3daa263d813cdd0c3902b6713a51491c7e6b2f8781",
+      "description": "Рассылка сообщений по выбранным чатам.",
+      "size": 11632
+    },
+    {
+      "id": "repeat_toolkit",
+      "name": "Repeat Toolkit",
+      "author": "you",
+      "version": "1.0.0",
+      "state": "release",
+      "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/repeat_toolkit.plugin",
+      "hash": "8525481193cc4b57c41c13223c5f662cdcf883fd5a88f717ca80206d579b9ac4",
+      "description": "Повтор сообщений и команды управления уведомлениями и текстом.",
+      "size": 10976
+    }
+  ]
+}
