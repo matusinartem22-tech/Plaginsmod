@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "Artem's Plugins",
+  "description": "Personal exteraGram plugins",
+  "author": "matusinartem22-tech",
+  "homepage": "https://github.com/matusinartem22-tech/Plaginsmod",
+  "plugins": [
+    {
+      "id": "broadcast_toolkit",
+      "name": "Broadcast Toolkit",
+      "version": "1.0.0",
+      "file": "plugins/broadcast_toolkit.plugin",
+      "sha256": "cd7fc027763a645fcc85cf501810f3da3a49f2683cdb89f78263a7df67981223",
+      "size": 11635,
+      "description": "Рассылка сообщений по выбранным чатам.",
+      "author": "you",
+      "category": "utility"
+    },
+    {
+      "id": "repeat_toolkit",
+      "name": "Repeat Toolkit",
+      "version": "1.0.0",
+      "file": "plugins/repeat_toolkit.plugin",
+      "sha256": "e17571965373e3fe7ee5cf3f647e005f89984324aaa86d461a34517b6361af49",
+      "size": 10979,
+      "description": "Повтор сообщений и команды управления уведомлениями и текстом.",
+      "author": "you",
+      "category": "utility"
+    }
+  ]
+}
