@@ -58,7 +58,7 @@ __id__ = "repeat_toolkit"
 __name__ = "Repeat Toolkit"
 __description__ = "Повтор сообщений, мут чата и мелкие команды. Команды вводятся прямо в чате (.help)"
 __author__ = "you"
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __icon__ = "msg_info"
 
 FOREVER = 2147483647
@@ -103,6 +103,7 @@ class RepeatToolkit(BasePlugin):
             Text(text=".rep 10 привет  - отправить 10 раз"),
             Text(text=".repd 10 0.5 привет  - 10 раз с задержкой 0.5 с"),
             Text(text=".stop  - остановить повтор"),
+            Text(text=".help  - показать все команды (повтор + рассылка)"),
             Text(text=".mute [минуты]  - заглушить чат (без числа - навсегда)"),
             Text(text=".unmute  - включить уведомления чата"),
             Text(text=".rev текст  - перевернуть текст"),
@@ -110,6 +111,28 @@ class RepeatToolkit(BasePlugin):
         ]
 
     # ---------- Хелперы ----------
+    def _help_dialog(self, title, text):
+        """Показать справку окном; если окно недоступно - уведомлением."""
+        def do():
+            try:
+                from ui.alert import AlertDialogBuilder
+                from client_utils import get_last_fragment
+                fr = get_last_fragment()
+                act = fr.getParentActivity() if fr else None
+                if not act:
+                    raise RuntimeError("no activity")
+                b = AlertDialogBuilder(act)
+                b.set_title(title)
+                b.set_message(text)
+                b.set_positive_button("OK", lambda bld, which: bld.dismiss())
+                b.show()
+            except Exception as e:
+                try:
+                    self.log("help dialog error: %s" % e)
+                except Exception:
+                    pass
+                self._show(text.replace("\n", " | "))
+        ui(do)
     def _show(self, msg):
         try:
             if BulletinHelper is not None:
@@ -289,7 +312,7 @@ class RepeatToolkit(BasePlugin):
             return HookResult(strategy=HookStrategy.MODIFY, params=params)
 
         if cmd == "help":
-            self._toast("rep, repd, stop, mute, unmute, rev, mock - список в настройках плагина")
+            self._help_dialog("Все команды", ('Повтор и утилиты:\n%srep 10 текст - отправить 10 раз\n%srepd 10 0.5 текст - 10 раз с паузой 0.5 с\n%sstop - остановить повтор\n%smute [минуты] - заглушить чат (без числа - навсегда)\n%sunmute - включить уведомления\n%srev текст - перевернуть текст\n%smock текст - пЕрЕмЕжАюЩиЙсЯ рЕгИсТр\n%shelp - эта справка\n\nРассылка (.bc):\n%sbc add - добавить текущий чат в список этого аккаунта\n%sbc add all - добавить во все аккаунты\n%sbc add 0,1 - добавить в указанные аккаунты\n%sbc del - убрать текущий чат\n%sbc list - чаты этого аккаунта\n%sbc clear - очистить список\n%sbc accounts - аккаунты и их чаты\n%sbc acc all | 0,1 - с каких аккаунтов слать\n%sbc text <текст> - текст рассылки\n%sbc set count|delay|chatdelay|rounds <число>\n%sbc start - запустить рассылку\n%sbc stop - остановить') % ((prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,)))
             return cancel
 
         return HookResult()  # неизвестная команда - отправляем как обычный текст

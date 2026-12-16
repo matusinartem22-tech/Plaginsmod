@@ -59,7 +59,7 @@ __id__ = "broadcast_toolkit"
 __name__ = "Broadcast Toolkit"
 __description__ = "Рассылка по выбранным чатам с нескольких аккаунтов сразу. Команды: .bc help"
 __author__ = "you"
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 __icon__ = "msg_send"
 __sdk_version__ = ">=1.4.5.0"
 
@@ -120,6 +120,28 @@ class BroadcastToolkit(BasePlugin):
         ]
 
     # ---------- Хелперы ----------
+    def _help_dialog(self, title, text):
+        """Показать справку окном; если окно недоступно - уведомлением."""
+        def do():
+            try:
+                from ui.alert import AlertDialogBuilder
+                from client_utils import get_last_fragment
+                fr = get_last_fragment()
+                act = fr.getParentActivity() if fr else None
+                if not act:
+                    raise RuntimeError("no activity")
+                b = AlertDialogBuilder(act)
+                b.set_title(title)
+                b.set_message(text)
+                b.set_positive_button("OK", lambda bld, which: bld.dismiss())
+                b.show()
+            except Exception as e:
+                try:
+                    self.log("help dialog error: %s" % e)
+                except Exception:
+                    pass
+                self._show(text.replace("\n", " | "))
+        ui(do)
     def _show(self, msg):
         try:
             if BulletinHelper is not None:
@@ -377,6 +399,8 @@ class BroadcastToolkit(BasePlugin):
             self._start()
         elif cmd == "stop":
             self._stop()
+        elif cmd == "help":
+            self._help_dialog("Рассылка: команды", ('Рассылка (.bc):\n%sbc add - добавить текущий чат в список этого аккаунта\n%sbc add all - добавить во все аккаунты\n%sbc add 0,1 - добавить в указанные аккаунты\n%sbc del - убрать текущий чат\n%sbc list - чаты этого аккаунта\n%sbc clear - очистить список\n%sbc accounts - аккаунты и их чаты\n%sbc acc all | 0,1 - с каких аккаунтов слать\n%sbc text <текст> - текст рассылки\n%sbc set count|delay|chatdelay|rounds <число>\n%sbc start - запустить рассылку\n%sbc stop - остановить') % ((prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,)))
         else:
             self._toast("add [all|номера], del, list, clear, accounts, acc, text, set, start, stop - подробности в настройках плагина")
 
