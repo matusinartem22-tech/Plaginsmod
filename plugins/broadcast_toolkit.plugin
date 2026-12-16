@@ -16,6 +16,7 @@ try:
 except Exception:
     BulletinHelper = None
 
+_cu = None
 try:
     import client_utils as _cu
     send_message = _cu.send_message
@@ -56,11 +57,12 @@ except Exception:
 
 __id__ = "broadcast_toolkit"
 __name__ = "Broadcast Toolkit"
-__description__ = "Рассылка сообщения по заранее выбранным чатам. Команды: .bc help"
+__description__ = "Рассылка по выбранным чатам с нескольких аккаунтов сразу. Команды: .bc help"
 __author__ = "you"
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __icon__ = "msg_send"
 __category__ = "tools"
+__sdk_version__ = ">=1.4.5.0"
 
 
 def _to_int(value, default):
@@ -104,10 +106,13 @@ class BroadcastToolkit(BasePlugin):
             Input(key="rounds", text="Сколько раундов", default="1",
                   subtext="0 = бесконечно, пока не .bc stop"),
             Divider(text="Команды (вводить в чате)"),
-            Text(text=".bc add  - добавить ТЕКУЩИЙ чат в список"),
-            Text(text=".bc del  - убрать текущий чат из списка"),
-            Text(text=".bc list  - показать выбранные чаты"),
-            Text(text=".bc clear  - очистить список"),
+            Text(text=".bc add  - добавить ТЕКУЩИЙ чат в список этого аккаунта"),
+            Text(text=".bc add all  - добавить текущий чат в списки ВСЕХ аккаунтов"),
+            Text(text=".bc del  - убрать текущий чат из списка этого аккаунта"),
+            Text(text=".bc list  - показать чаты этого аккаунта"),
+            Text(text=".bc clear  - очистить список этого аккаунта"),
+            Text(text=".bc accounts  - показать аккаунты и какие участвуют в рассылке"),
+            Text(text=".bc acc all  или  .bc acc 1,2  - с каких аккаунтов слать (номера из .bc accounts)"),
             Text(text=".bc text <текст>  - задать текст рассылки"),
             Text(text=".bc start  - запустить рассылку"),
             Text(text=".bc stop  - остановить"),
@@ -125,14 +130,22 @@ class BroadcastToolkit(BasePlugin):
             except Exception:
                 pass
 
-    def _send(self, peer, text):
-        """Отправка в UI-потоке, любые ошибки гасим, чтобы не падало приложение."""
+    def _send(self, account, peer, text):
+        """Отправка от имени конкретного аккаунта; ошибки гасим, чтобы не падало приложение."""
         def do():
             try:
-                send_message({"peer": peer, "message": text})
+                sent = False
+                if _cu is not None and hasattr(_cu, "send_text"):
+                    try:
+                        _cu.send_text(peer, text, account=account)
+                        sent = True
+                    except TypeError:
+                        sent = False
+                if not sent:
+                    send_message({"peer": peer, "message": text})
             except Exception as e:
                 try:
-                    self.log("send error: %s" % e)
+                    self.log("send error (acc %s): %s" % (account, e))
                 except Exception:
                     pass
         ui(do)
@@ -143,17 +156,47 @@ class BroadcastToolkit(BasePlugin):
         except Exception as e:
             self.log("toast error: %s" % e)
 
-    def _chats(self) -> List[int]:
-        raw = str(self.get_setting("chats", "") or "")
+    def _accounts(self) -> List[int]:
+        """Номера активированных (авторизованных) аккаунтов."""
+        if jclass is not None:
+            try:
+                uc = jclass("org.telegram.messenger.UserConfig")
+                out = []
+                for i in range(int(uc.MAX_ACCOUNT_COUNT)):
+                    if uc.getInstance(i).isClientActivated():
+                        out.append(i)
+                if out:
+                    return out
+            except Exception as e:
+                self.log("accounts error: %s" % e)
+        return [0]
+
+    def _selected_accounts(self) -> List[int]:
+        """Аккаунты, участвующие в рассылке (настройка 'accounts': all или 1,2)."""
+        active = self._accounts()
+        raw = str(self.get_setting("accounts", "all") or "all").strip().lower()
+        if raw in ("", "all"):
+            return active
         out = []
         for p in raw.split(","):
+            v = _to_int(p, -1)
+            if v >= 0 and v in active and v not in out:
+                out.append(v)
+        return out
+
+    def _chats(self, account=0) -> List[int]:
+        raw = self.get_setting("chats_%d" % account, None)
+        if raw is None:
+            raw = self.get_setting("chats", "") if account == 0 else ""  # старый общий список
+        out = []
+        for p in str(raw or "").split(","):
             v = _to_int(p, 0)
             if v and v not in out:
                 out.append(v)
         return out
 
-    def _save_chats(self, chats: List[int]):
-        self.set_setting("chats", ",".join(str(c) for c in chats))
+    def _save_chats(self, account, chats: List[int]):
+        self.set_setting("chats_%d" % account, ",".join(str(c) for c in chats))
 
     def _chat_name(self, account, did):
         if jclass is not None:
@@ -175,10 +218,10 @@ class BroadcastToolkit(BasePlugin):
 
     # ---------- Рассылка ----------
     def _start(self):
-        chats = self._chats()
         text = str(self.get_setting("text", "") or "")
-        if not chats:
-            self._toast("Список пуст. В нужном чате: .bc add")
+        accounts = [a for a in self._selected_accounts() if self._chats(a)]
+        if not accounts:
+            self._toast("Нет аккаунтов со списком чатов. В нужном чате: .bc add")
             return
         if not text.strip():
             self._toast("Нет текста. Задайте: .bc text <текст>")
@@ -192,34 +235,42 @@ class BroadcastToolkit(BasePlugin):
         self._gen += 1
         gen = self._gen
         self._running = True
-
-        def plan():
-            r = 0
-            while rounds == 0 or r < rounds:
-                for ci, peer in enumerate(chats):
-                    for k in range(count):
-                        last_in_chat = (k == count - 1)
-                        yield peer, (chat_delay_ms if last_in_chat else delay_ms)
-                r += 1
-
-        it = plan()
         sent = [0]
+        alive = [len(accounts)]
 
-        def step():
-            if gen != self._gen:
-                return
-            try:
-                peer, wait = next(it)
-            except StopIteration:
-                self._running = False
-                self._toast("Рассылка завершена: отправлено %d" % sent[0])
-                return
-            self._send(peer, text)
-            sent[0] += 1
-            post(step, wait)
+        def run_account(acc):
+            chats = self._chats(acc)
 
-        post(step, 0)
-        self._toast("Рассылка запущена: чатов %d (.bc stop - остановить)" % len(chats))
+            def plan():
+                r = 0
+                while rounds == 0 or r < rounds:
+                    for peer in chats:
+                        for k in range(count):
+                            yield peer, (chat_delay_ms if k == count - 1 else delay_ms)
+                    r += 1
+
+            it = plan()
+
+            def step():
+                if gen != self._gen:
+                    return
+                try:
+                    peer, wait = next(it)
+                except StopIteration:
+                    alive[0] -= 1
+                    if alive[0] <= 0:
+                        self._running = False
+                        self._toast("Рассылка завершена: отправлено %d" % sent[0])
+                    return
+                self._send(acc, peer, text)
+                sent[0] += 1
+                post(step, wait)
+
+            post(step, 0)
+
+        for acc in accounts:  # каждый аккаунт шлёт параллельно, со своими паузами
+            run_account(acc)
+        self._toast("Рассылка запущена: аккаунтов %d (.bc stop - остановить)" % len(accounts))
 
     def _stop(self):
         self._gen += 1
@@ -262,31 +313,45 @@ class BroadcastToolkit(BasePlugin):
         peer = getattr(params, "peer", 0)
 
         if cmd == "add":
-            chats = self._chats()
-            if peer in chats:
-                self._toast("Чат уже в списке")
+            if rest.strip().lower() == "all":
+                targets = self._accounts()
             else:
-                chats.append(peer)
-                self._save_chats(chats)
-                self._toast("Добавлен: %s (всего %d)" % (self._chat_name(account, peer), len(chats)))
+                targets = [account]
+            added = 0
+            for acc in targets:
+                chats = self._chats(acc)
+                if peer not in chats:
+                    chats.append(peer)
+                    self._save_chats(acc, chats)
+                    added += 1
+            self._toast("Добавлен: %s (аккаунтов: %d, уже был в %d)" % (
+                self._chat_name(account, peer), added, len(targets) - added))
         elif cmd == "del":
-            chats = self._chats()
+            chats = self._chats(account)
             if peer in chats:
                 chats.remove(peer)
-                self._save_chats(chats)
+                self._save_chats(account, chats)
                 self._toast("Убран. Осталось: %d" % len(chats))
             else:
                 self._toast("Этого чата нет в списке")
         elif cmd == "list":
-            chats = self._chats()
+            chats = self._chats(account)
             if not chats:
-                self._toast("Список пуст")
+                self._toast("Список аккаунта %d пуст" % account)
             else:
                 names = [self._chat_name(account, c) for c in chats]
-                self._toast("Чатов %d: %s" % (len(chats), ", ".join(names)))
+                self._toast("Аккаунт %d, чатов %d: %s" % (account, len(chats), ", ".join(names)))
         elif cmd == "clear":
-            self._save_chats([])
-            self._toast("Список очищен")
+            self._save_chats(account, [])
+            self._toast("Список аккаунта %d очищен" % account)
+        elif cmd in ("accounts", "acc"):
+            if cmd == "acc" and rest.strip():
+                val = rest.strip().lower()
+                self.set_setting("accounts", "all" if val == "all" else val.replace(" ", ""))
+            active = self._accounts()
+            sel = self._selected_accounts()
+            info = ["%d%s (чатов %d)" % (a, "*" if a in sel else "", len(self._chats(a))) for a in active]
+            self._toast("Аккаунты (* участвуют): " + ", ".join(info) + ". Текущий: %d" % account)
         elif cmd == "text":
             if rest:
                 self.set_setting("text", rest)
@@ -306,6 +371,6 @@ class BroadcastToolkit(BasePlugin):
         elif cmd == "stop":
             self._stop()
         else:
-            self._toast("add, del, list, clear, text, set, start, stop - подробности в настройках плагина")
+            self._toast("add [all], del, list, clear, accounts, acc, text, set, start, stop - подробности в настройках плагина")
 
         return cancel

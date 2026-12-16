@@ -4,12 +4,12 @@
       "id": "broadcast_toolkit",
       "name": "Broadcast Toolkit",
       "author": "you",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "state": "release",
       "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins/broadcast_toolkit.plugin",
-      "hash": "d7eb0c5ecfa0420f35404b3daa263d813cdd0c3902b6713a51491c7e6b2f8781",
-      "description": "Рассылка сообщений по выбранным чатам.",
-      "size": 11632
+      "hash": "6915d23ec50c250ab00fa277b3167f829f4172e83b1b34245ed36f497ff3b364",
+      "description": "Рассылка по выбранным чатам с нескольких аккаунтов сразу.",
+      "size": 15249
     },
     {
       "id": "repeat_toolkit",
