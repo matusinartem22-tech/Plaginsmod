@@ -59,7 +59,7 @@ __id__ = "broadcast_toolkit"
 __name__ = "Broadcast Toolkit"
 __description__ = "Рассылка по выбранным чатам с нескольких аккаунтов сразу. Команды: .bc help"
 __author__ = "you"
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 __icon__ = "msg_send"
 __sdk_version__ = ">=1.4.5.0"
 
@@ -400,7 +400,7 @@ class BroadcastToolkit(BasePlugin):
         elif cmd == "stop":
             self._stop()
         elif cmd == "help":
-            self._help_dialog("Рассылка: команды", ('Рассылка (.bc):\n%sbc add - добавить текущий чат в список этого аккаунта\n%sbc add all - добавить во все аккаунты\n%sbc add 0,1 - добавить в указанные аккаунты\n%sbc del - убрать текущий чат\n%sbc list - чаты этого аккаунта\n%sbc clear - очистить список\n%sbc accounts - аккаунты и их чаты\n%sbc acc all | 0,1 - с каких аккаунтов слать\n%sbc text <текст> - текст рассылки\n%sbc set count|delay|chatdelay|rounds <число>\n%sbc start - запустить рассылку\n%sbc stop - остановить') % ((prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,)))
+            self._help_dialog("Рассылка: команды", ('РАССЫЛКА (%sbc)\n\n%sbc add\nДобавляет текущий чат в список рассылки этого аккаунта. Писать в нужном чате.\n\n%sbc add all\nДобавляет текущий чат в списки ВСЕХ ваших аккаунтов. Так не нужно заходить в каждый аккаунт.\n\n%sbc add 0,1\nДобавляет текущий чат в списки только указанных аккаунтов (номера смотрите в %sbc accounts).\n\n%sbc del\nУбирает текущий чат из списка этого аккаунта.\n\n%sbc list\nПоказывает чаты в списке этого аккаунта.\n\n%sbc clear\nПолностью очищает список этого аккаунта.\n\n%sbc accounts\nПоказывает аккаунты с номерами, число чатов у каждого. Звёздочка - аккаунт участвует в рассылке.\n\n%sbc acc all\nРассылка идёт со всех аккаунтов. Или %sbc acc 0,1 - только с указанных.\n\n%sbc text текст\nЗадаёт текст, который будет рассылаться.\n\n%sbc set count|delay|chatdelay|rounds число\nБыстрые настройки: count - сообщений в чат за раунд, delay - пауза между сообщениями (сек), chatdelay - пауза между чатами (сек), rounds - сколько раундов (0 - пока не %sbc stop).\n\n%sbc start\nЗапускает рассылку: каждый выбранный аккаунт шлёт текст в свои чаты одновременно. Можно вводить с любого аккаунта.\n\n%sbc stop\nОстанавливает рассылку на всех аккаунтах.\n\n%sbc help\nЭто окно (только команды рассылки).') % ((prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,)))
         else:
             self._toast("add [all|номера], del, list, clear, accounts, acc, text, set, start, stop - подробности в настройках плагина")
 

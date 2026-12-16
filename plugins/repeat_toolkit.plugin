@@ -58,7 +58,7 @@ __id__ = "repeat_toolkit"
 __name__ = "Repeat Toolkit"
 __description__ = "Повтор сообщений, мут чата и мелкие команды. Команды вводятся прямо в чате (.help)"
 __author__ = "you"
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 __icon__ = "msg_info"
 __category__ = "tools"
 
@@ -313,7 +313,7 @@ class RepeatToolkit(BasePlugin):
             return HookResult(strategy=HookStrategy.MODIFY, params=params)
 
         if cmd == "help":
-            self._help_dialog("Все команды", ('Повтор и утилиты:\n%srep 10 текст - отправить 10 раз\n%srepd 10 0.5 текст - 10 раз с паузой 0.5 с\n%sstop - остановить повтор\n%smute [минуты] - заглушить чат (без числа - навсегда)\n%sunmute - включить уведомления\n%srev текст - перевернуть текст\n%smock текст - пЕрЕмЕжАюЩиЙсЯ рЕгИсТр\n%shelp - эта справка\n\nРассылка (.bc):\n%sbc add - добавить текущий чат в список этого аккаунта\n%sbc add all - добавить во все аккаунты\n%sbc add 0,1 - добавить в указанные аккаунты\n%sbc del - убрать текущий чат\n%sbc list - чаты этого аккаунта\n%sbc clear - очистить список\n%sbc accounts - аккаунты и их чаты\n%sbc acc all | 0,1 - с каких аккаунтов слать\n%sbc text <текст> - текст рассылки\n%sbc set count|delay|chatdelay|rounds <число>\n%sbc start - запустить рассылку\n%sbc stop - остановить') % ((prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,)))
+            self._help_dialog("Все команды", ('ПОВТОР И УТИЛИТЫ\n\n%srep 10 текст\nОтправляет «текст» в текущий чат 10 раз подряд. Пауза берётся из настроек плагина.\n\n%srepd 10 0.5 текст\nТо же, но с паузой 0.5 сек между сообщениями (пауза задаётся прямо в команде).\n\n%sstop\nОстанавливает идущий повтор.\n\n%smute 30\nЗаглушает текущий чат на 30 минут. Без числа - навсегда.\n\n%sunmute\nСнова включает уведомления текущего чата.\n\n%srev текст\nОтправляет текст задом наперёд (привет -> теварп).\n\n%smock текст\nОтправляет текст «пЕрЕмЕжАюЩиЙсЯ» регистром.\n\n%shelp\nЭто окно: список всех команд с пояснениями.\n\nРАССЫЛКА (%sbc)\n\n%sbc add\nДобавляет текущий чат в список рассылки этого аккаунта. Писать в нужном чате.\n\n%sbc add all\nДобавляет текущий чат в списки ВСЕХ ваших аккаунтов. Так не нужно заходить в каждый аккаунт.\n\n%sbc add 0,1\nДобавляет текущий чат в списки только указанных аккаунтов (номера смотрите в %sbc accounts).\n\n%sbc del\nУбирает текущий чат из списка этого аккаунта.\n\n%sbc list\nПоказывает чаты в списке этого аккаунта.\n\n%sbc clear\nПолностью очищает список этого аккаунта.\n\n%sbc accounts\nПоказывает аккаунты с номерами, число чатов у каждого. Звёздочка - аккаунт участвует в рассылке.\n\n%sbc acc all\nРассылка идёт со всех аккаунтов. Или %sbc acc 0,1 - только с указанных.\n\n%sbc text текст\nЗадаёт текст, который будет рассылаться.\n\n%sbc set count|delay|chatdelay|rounds число\nБыстрые настройки: count - сообщений в чат за раунд, delay - пауза между сообщениями (сек), chatdelay - пауза между чатами (сек), rounds - сколько раундов (0 - пока не %sbc stop).\n\n%sbc start\nЗапускает рассылку: каждый выбранный аккаунт шлёт текст в свои чаты одновременно. Можно вводить с любого аккаунта.\n\n%sbc stop\nОстанавливает рассылку на всех аккаунтах.\n\n%sbc help\nСправка только по рассылке.') % ((prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,)))
             return cancel
 
         return HookResult()  # неизвестная команда - отправляем как обычный текст
