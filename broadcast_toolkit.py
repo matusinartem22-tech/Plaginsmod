@@ -59,7 +59,7 @@ __id__ = "broadcast_toolkit"
 __name__ = "Broadcast Toolkit"
 __description__ = "Рассылка по выбранным чатам с нескольких аккаунтов сразу. Команды: .bc help"
 __author__ = "you"
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __icon__ = "msg_send"
 __sdk_version__ = ">=1.4.5.0"
 
@@ -107,6 +107,7 @@ class BroadcastToolkit(BasePlugin):
             Divider(text="Команды (вводить в чате)"),
             Text(text=".bc add  - добавить ТЕКУЩИЙ чат в список этого аккаунта"),
             Text(text=".bc add all  - добавить текущий чат в списки ВСЕХ аккаунтов"),
+            Text(text=".bc add 1  или  .bc add 0,1  - добавить текущий чат в список указанных аккаунтов"),
             Text(text=".bc del  - убрать текущий чат из списка этого аккаунта"),
             Text(text=".bc list  - показать чаты этого аккаунта"),
             Text(text=".bc clear  - очистить список этого аккаунта"),
@@ -312,8 +313,15 @@ class BroadcastToolkit(BasePlugin):
         peer = getattr(params, "peer", 0)
 
         if cmd == "add":
-            if rest.strip().lower() == "all":
+            arg = rest.strip().lower()
+            if arg == "all":
                 targets = self._accounts()
+            elif arg:
+                targets = [a for a in (_to_int(x, -1) for x in arg.replace(" ", "").split(","))
+                           if a in self._accounts()]
+                if not targets:
+                    self._toast("Нет такого аккаунта. Номера: .bc accounts")
+                    return cancel
             else:
                 targets = [account]
             added = 0
@@ -370,6 +378,6 @@ class BroadcastToolkit(BasePlugin):
         elif cmd == "stop":
             self._stop()
         else:
-            self._toast("add [all], del, list, clear, accounts, acc, text, set, start, stop - подробности в настройках плагина")
+            self._toast("add [all|номера], del, list, clear, accounts, acc, text, set, start, stop - подробности в настройках плагина")
 
         return cancel
