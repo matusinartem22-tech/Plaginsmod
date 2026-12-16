@@ -15,12 +15,12 @@
       "id": "repeat_toolkit",
       "name": "Repeat Toolkit",
       "author": "you",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "state": "release",
       "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/6ffbd5ead31b1fcefc820738ae8794af9edec255/plugins/repeat_toolkit.plugin",
-      "hash": "26bcf5ac0d751ca02ece1ad50d494cab44b1d111ccc8b302b5cf98b21faa6622",
+      "hash": "4eae7d298412ac05684513d3d324c57d2d48313e2231f3886cb5cffe03da04e3",
       "description": "Повтор сообщений и команды управления уведомлениями и текстом.",
-      "size": 15075
+      "size": 15102
     }
   ]
 }

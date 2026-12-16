@@ -24,12 +24,12 @@
       "name": "Repeat Toolkit",
       "description": "Повтор сообщений и команды управления уведомлениями и текстом.",
       "author": "you",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "category": "tools",
       "file": "plugins/repeat_toolkit.plugin",
-      "sha256": "26bcf5ac0d751ca02ece1ad50d494cab44b1d111ccc8b302b5cf98b21faa6622",
-      "size": 15075,
-      "hash": "26bcf5ac0d751ca02ece1ad50d494cab44b1d111ccc8b302b5cf98b21faa6622",
+      "sha256": "4eae7d298412ac05684513d3d324c57d2d48313e2231f3886cb5cffe03da04e3",
+      "size": 15102,
+      "hash": "4eae7d298412ac05684513d3d324c57d2d48313e2231f3886cb5cffe03da04e3",
       "link": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/6ffbd5ead31b1fcefc820738ae8794af9edec255/plugins/repeat_toolkit.plugin",
       "state": "release"
     }

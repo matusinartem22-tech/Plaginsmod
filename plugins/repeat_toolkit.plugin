@@ -58,7 +58,7 @@ __id__ = "repeat_toolkit"
 __name__ = "Repeat Toolkit"
 __description__ = "Повтор сообщений, мут чата и мелкие команды. Команды вводятся прямо в чате (.help)"
 __author__ = "you"
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 __icon__ = "msg_info"
 __category__ = "tools"
 
@@ -101,8 +101,8 @@ class RepeatToolkit(BasePlugin):
             Input(key="delay", text="Задержка между сообщениями, сек", default="0",
                   subtext="0 = без задержки (Telegram сам может притормозить отправку)"),
             Divider(text="Команды"),
-            Text(text=".rep 10 привет  - отправить 10 раз"),
-            Text(text=".repd 10 0.5 привет  - 10 раз с задержкой 0.5 с"),
+            Text(text=".spam 10 привет  - отправить 10 раз"),
+            Text(text=".spamd 10 0.5 привет  - 10 раз с задержкой 0.5 с"),
             Text(text=".stop  - остановить повтор"),
             Text(text=".help  - показать все команды (повтор + рассылка)"),
             Text(text=".mute [минуты]  - заглушить чат (без числа - навсегда)"),
@@ -270,21 +270,21 @@ class RepeatToolkit(BasePlugin):
         peer = getattr(params, "peer", 0)
         cancel = HookResult(strategy=HookStrategy.CANCEL)
 
-        if cmd == "rep":
+        if cmd in ("spam", "rep"):
             # .rep <N> <текст>
             p = rest.split(None, 1)
             if len(p) < 2 or _to_int(p[0], 0) < 1:
-                self._toast("Формат: %srep 10 текст" % prefix)
+                self._toast("Формат: %sspam 10 текст" % prefix)
                 return cancel
             _, delay = self._limits()
             self._start_repeat(peer, p[1], _to_int(p[0], 1), delay)
             return cancel
 
-        if cmd == "repd":
+        if cmd in ("spamd", "repd"):
             # .repd <N> <задержка> <текст>
             p = rest.split(None, 2)
             if len(p) < 3 or _to_int(p[0], 0) < 1:
-                self._toast("Формат: %srepd 10 0.5 текст" % prefix)
+                self._toast("Формат: %sspamd 10 0.5 текст" % prefix)
                 return cancel
             self._start_repeat(peer, p[2], _to_int(p[0], 1), _to_float(p[1], 0.0))
             return cancel
@@ -313,7 +313,7 @@ class RepeatToolkit(BasePlugin):
             return HookResult(strategy=HookStrategy.MODIFY, params=params)
 
         if cmd == "help":
-            self._help_dialog("Все команды", ('ПОВТОР И УТИЛИТЫ\n\n%srep 10 текст\nОтправляет «текст» в текущий чат 10 раз подряд. Пауза берётся из настроек плагина.\n\n%srepd 10 0.5 текст\nТо же, но с паузой 0.5 сек между сообщениями (пауза задаётся прямо в команде).\n\n%sstop\nОстанавливает идущий повтор.\n\n%smute 30\nЗаглушает текущий чат на 30 минут. Без числа - навсегда.\n\n%sunmute\nСнова включает уведомления текущего чата.\n\n%srev текст\nОтправляет текст задом наперёд (привет -> теварп).\n\n%smock текст\nОтправляет текст «пЕрЕмЕжАюЩиЙсЯ» регистром.\n\n%shelp\nЭто окно: список всех команд с пояснениями.\n\nРАССЫЛКА (%sbc)\n\n%sbc add\nДобавляет текущий чат в список рассылки этого аккаунта. Писать в нужном чате.\n\n%sbc add all\nДобавляет текущий чат в списки ВСЕХ ваших аккаунтов. Так не нужно заходить в каждый аккаунт.\n\n%sbc add 0,1\nДобавляет текущий чат в списки только указанных аккаунтов (номера смотрите в %sbc accounts).\n\n%sbc del\nУбирает текущий чат из списка этого аккаунта.\n\n%sbc list\nПоказывает чаты в списке этого аккаунта.\n\n%sbc clear\nПолностью очищает список этого аккаунта.\n\n%sbc accounts\nПоказывает аккаунты с номерами, число чатов у каждого. Звёздочка - аккаунт участвует в рассылке.\n\n%sbc acc all\nРассылка идёт со всех аккаунтов. Или %sbc acc 0,1 - только с указанных.\n\n%sbc text текст\nЗадаёт текст, который будет рассылаться.\n\n%sbc set count|delay|chatdelay|rounds число\nБыстрые настройки: count - сообщений в чат за раунд, delay - пауза между сообщениями (сек), chatdelay - пауза между чатами (сек), rounds - сколько раундов (0 - пока не %sbc stop).\n\n%sbc start\nЗапускает рассылку: каждый выбранный аккаунт шлёт текст в свои чаты одновременно. Можно вводить с любого аккаунта.\n\n%sbc stop\nОстанавливает рассылку на всех аккаунтах.\n\n%sbc help\nСправка только по рассылке.') % ((prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,)))
+            self._help_dialog("Все команды", ('ПОВТОР И УТИЛИТЫ\n\n%sspam 10 текст\nОтправляет «текст» в текущий чат 10 раз подряд. Пауза берётся из настроек плагина.\n\n%sspamd 10 0.5 текст\nТо же, но с паузой 0.5 сек между сообщениями (пауза задаётся прямо в команде).\n\n%sstop\nОстанавливает идущий повтор.\n\n%smute 30\nЗаглушает текущий чат на 30 минут. Без числа - навсегда.\n\n%sunmute\nСнова включает уведомления текущего чата.\n\n%srev текст\nОтправляет текст задом наперёд (привет -> теварп).\n\n%smock текст\nОтправляет текст «пЕрЕмЕжАюЩиЙсЯ» регистром.\n\n%shelp\nЭто окно: список всех команд с пояснениями.\n\nРАССЫЛКА (%sbc)\n\n%sbc add\nДобавляет текущий чат в список рассылки этого аккаунта. Писать в нужном чате.\n\n%sbc add all\nДобавляет текущий чат в списки ВСЕХ ваших аккаунтов. Так не нужно заходить в каждый аккаунт.\n\n%sbc add 0,1\nДобавляет текущий чат в списки только указанных аккаунтов (номера смотрите в %sbc accounts).\n\n%sbc del\nУбирает текущий чат из списка этого аккаунта.\n\n%sbc list\nПоказывает чаты в списке этого аккаунта.\n\n%sbc clear\nПолностью очищает список этого аккаунта.\n\n%sbc accounts\nПоказывает аккаунты с номерами, число чатов у каждого. Звёздочка - аккаунт участвует в рассылке.\n\n%sbc acc all\nРассылка идёт со всех аккаунтов. Или %sbc acc 0,1 - только с указанных.\n\n%sbc text текст\nЗадаёт текст, который будет рассылаться.\n\n%sbc set count|delay|chatdelay|rounds число\nБыстрые настройки: count - сообщений в чат за раунд, delay - пауза между сообщениями (сек), chatdelay - пауза между чатами (сек), rounds - сколько раундов (0 - пока не %sbc stop).\n\n%sbc start\nЗапускает рассылку: каждый выбранный аккаунт шлёт текст в свои чаты одновременно. Можно вводить с любого аккаунта.\n\n%sbc stop\nОстанавливает рассылку на всех аккаунтах.\n\n%sbc help\nСправка только по рассылке.') % ((prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,prefix,)))
             return cancel
 
         return HookResult()  # неизвестная команда - отправляем как обычный текст
