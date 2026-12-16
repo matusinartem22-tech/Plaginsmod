@@ -41,6 +41,6 @@
     "rm_url": "https://github.com/matusinartem22-tech/Plaginsmod"
   },
   "repomap": {
-    "plugins": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/main/plugins.json"
+    "plugins": "https://raw.githubusercontent.com/matusinartem22-tech/Plaginsmod/fe59bbc384b0ade5a1887d76e11f2f5cac22042e/plugins.json"
   }
 }
