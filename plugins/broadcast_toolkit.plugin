@@ -60,7 +60,7 @@ __description__ = "Рассылка сообщения по заранее вы�
 __author__ = "you"
 __version__ = "1.0.0"
 __icon__ = "msg_send"
-__category__ = "utility"
+__category__ = "tools"
 
 
 def _to_int(value, default):
