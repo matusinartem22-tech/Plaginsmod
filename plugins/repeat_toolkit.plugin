@@ -60,7 +60,7 @@ __description__ = "Повтор сообщений, мут чата и мелк�
 __author__ = "you"
 __version__ = "1.0.0"
 __icon__ = "msg_info"
-__category__ = "utility"
+__category__ = "tools"
 
 FOREVER = 2147483647
 
